@@ -42,10 +42,7 @@ function buildHalfPaths(w: number, h: number, insetPx: number, cardRadiusPx: num
   return { pathDown, pathUp, viewBox: `0 0 ${w} ${h}` as const };
 }
 
-export const REBATE_FLOW_DRAW_DURATION_S = 1.65;
-export const REBATE_FLOW_DRAW_DURATION_MS = Math.round(REBATE_FLOW_DRAW_DURATION_S * 1000);
-export const REBATE_FLOW_DRAW_EASE: [number, number, number, number] = [0.45, 0, 0.25, 1];
-
+const REBATE_FLOW_DRAW_DURATION_S = 1.65;
 const DRAW_DURATION_S = REBATE_FLOW_DRAW_DURATION_S;
 
 export function RebateFlowBorderTrace({
