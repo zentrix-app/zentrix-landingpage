@@ -78,6 +78,7 @@ export default function Navbar() {
 
         {/* Desktop Actions */}
         <div className="hidden md:flex items-center gap-2">
+          <LanguageToggle />
           <button
             type="button"
             onClick={openComingSoon}
