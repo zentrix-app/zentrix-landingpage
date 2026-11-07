@@ -1,20 +1,22 @@
 import { NextResponse } from 'next/server';
 
-const NOTI_API_BASE = process.env.NOTI_API_BASE;
-
-if (!NOTI_API_BASE) {
-  throw new Error('Missing NOTI_API_BASE environment variable');
-}
-
 export async function POST(request: Request) {
+  const notiApiBase = process.env.NOTI_API_BASE;
+  if (!notiApiBase) {
+    return NextResponse.json(
+      { message: 'Service temporarily unavailable: missing NOTI_API_BASE' },
+      { status: 500 }
+    );
+  }
+
   try {
     const body = await request.json();
 
-    if (!body.email || typeof body.email !== 'string') {
+    if (!body?.email || typeof body.email !== 'string') {
       return NextResponse.json({ message: 'Email is required' }, { status: 400 });
     }
 
-    const res = await fetch(`${NOTI_API_BASE}/subscribers/register`, {
+    const res = await fetch(`${notiApiBase}/subscribers/register`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ email: body.email.trim().toLowerCase() }),

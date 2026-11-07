@@ -8,9 +8,7 @@ import { useLanguage } from '@/context/LanguageContext';
 import { legalLinksItems, type FooterLinkItem } from '@/components/landing/Footer/data';
 
 export type InfoModalContentKey =
-  | 'modal.infoModal.aboutUs'
-  | 'modal.infoModal.privacyPolicy'
-  | 'modal.infoModal.riskWarning';
+  'modal.infoModal.aboutUs' | 'modal.infoModal.privacyPolicy' | 'modal.infoModal.riskWarning';
 
 interface InfoModalProps {
   isOpen: boolean;
@@ -70,11 +68,7 @@ export function InfoModal({
   }, [isOpen]);
 
   useEffect(() => {
-    if (isOpen) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = '';
-    }
+    document.body.style.overflow = isOpen ? 'hidden' : '';
     return () => {
       document.body.style.overflow = '';
     };
