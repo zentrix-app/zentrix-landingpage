@@ -20,4 +20,45 @@
   "observability": {
     "enabled": true,
   },
+  "routes": [
+    {
+      "pattern": "zentrix.cash",
+      "custom_domain": true,
+    },
+    {
+      "pattern": "www.zentrix.cash",
+      "custom_domain": true,
+    },
+  ],
+  "vars": {
+    "NEXT_PUBLIC_APP_ENV": "production",
+    "NEXT_PUBLIC_SITE_URL": "https://zentrix.cash",
+  },
+  "env": {
+    "staging": {
+      "name": "zentrix-landingpage-staging",
+      "services": [
+        {
+          "binding": "WORKER_SELF_REFERENCE",
+          "service": "zentrix-landingpage-staging",
+        },
+      ],
+      "routes": [
+        {
+          "pattern": "staging.zentrix.cash",
+          "custom_domain": true,
+        },
+      ],
+      "images": {
+        "binding": "IMAGES",
+      },
+      "observability": {
+        "enabled": true,
+      },
+      "vars": {
+        "NEXT_PUBLIC_APP_ENV": "staging",
+        "NEXT_PUBLIC_SITE_URL": "https://staging.zentrix.cash",
+      },
+    },
+  },
 }
