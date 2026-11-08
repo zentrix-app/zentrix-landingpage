@@ -36,7 +36,7 @@ The official landing page for **Zentrix** — the transparent, on-chain rebate t
 
 ### Prerequisites
 
-- **Node.js**: `>= 20.x`
+- **Node.js**: `>= 22.x`
 - **Package Manager**: `pnpm >= 9.x`
 
 ### 1. Clone & Install
