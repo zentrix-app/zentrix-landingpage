@@ -1,7 +1,8 @@
-"use client";
+'use client';
 
-import { useRef } from "react";
-import { cn } from "@/lib/utils";
+import { useRef } from 'react';
+import Image from 'next/image';
+import { cn } from '@/lib/utils';
 
 interface MapProps {
   dots?: Array<{
@@ -12,11 +13,7 @@ interface MapProps {
   className?: string;
 }
 
-export default function WorldMap({
-  dots = [],
-  lineColor = "#18CBA8",
-  className,
-}: MapProps) {
+export default function WorldMap({ dots = [], lineColor = '#18CBA8', className }: MapProps) {
   const svgRef = useRef<SVGSVGElement>(null);
 
   const projectPoint = (lat: number, lng: number) => {
@@ -32,13 +29,13 @@ export default function WorldMap({
   };
 
   return (
-    <div className={cn("w-full relative font-sans", className)}>
-      <img
+    <div className={cn('w-full relative font-sans', className)}>
+      <Image
         src="/world-map.svg"
         className="h-full w-full [mask-image:linear-gradient(to_bottom,transparent,black_10%,black_90%,transparent)] pointer-events-none select-none"
         alt="world map"
-        height="495"
-        width="1056"
+        height={495}
+        width={1056}
         draggable={false}
       />
       <svg
