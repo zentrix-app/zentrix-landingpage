@@ -30,12 +30,12 @@ export default function FAQSection() {
           {faqs.map((faq, i) => (
             <div
               key={faq.titleKey}
-              className="animate-fade-up"
+              className="animate-fade-up rounded-xl bg-black/40 group border border-white/5 overflow-hidden transition-all duration-300 hover:bg-white/5"
               style={{ animationDelay: `${i * 50}ms` }}
             >
               <button
-                className="w-full rounded-xl bg-black/40 group border border-white/5 overflow-hidden transition-all duration-300 hover:bg-white/5"
                 type="button"
+                className="w-full flex items-center justify-between p-6 text-left cursor-pointer transition-colors"
                 onClick={() => {
                   setOpenItems((prev) => {
                     const next = [...prev];
@@ -47,29 +47,27 @@ export default function FAQSection() {
                 aria-controls={`faq-content-${i}`}
                 id={`faq-trigger-${i}`}
               >
-                <div className="w-full flex items-center justify-between p-6 text-left cursor-pointer">
-                  <span className="text-sm font-medium pr-4">{t(faq.titleKey)}</span>
-                  <ChevronDown
-                    className={cn(
-                      'w-5 h-5 shrink-0 transition-all duration-300 ease-out text-white/60 group-hover:text-white',
-                      openItems[i] ? 'rotate-180' : ''
-                    )}
-                  />
-                </div>
-                <div
-                  id={`faq-content-${i}`}
-                  role="region"
-                  aria-labelledby={`faq-trigger-${i}`}
+                <span className="text-sm font-medium pr-4">{t(faq.titleKey)}</span>
+                <ChevronDown
                   className={cn(
-                    'overflow-hidden transition-all duration-300 ease-in-out',
-                    openItems[i] ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'
+                    'w-5 h-5 shrink-0 transition-transform duration-300 ease-out text-white/60 group-hover:text-white',
+                    openItems[i] ? 'rotate-180' : ''
                   )}
-                >
-                  <div className="px-6 pb-6 text-xs text-white/60 leading-relaxed text-left">
-                    {t(faq.bodyKey)}
-                  </div>
-                </div>
+                />
               </button>
+              <div
+                id={`faq-content-${i}`}
+                role="region"
+                aria-labelledby={`faq-trigger-${i}`}
+                className={cn(
+                  'overflow-hidden transition-all duration-300 ease-in-out',
+                  openItems[i] ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'
+                )}
+              >
+                <div className="px-6 pb-6 text-xs text-white/60 leading-relaxed text-left">
+                  {t(faq.bodyKey)}
+                </div>
+              </div>
             </div>
           ))}
         </div>

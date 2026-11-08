@@ -29,7 +29,7 @@ export default function Footer() {
           <div className="flex flex-1 md:justify-end">
             <div className="flex flex-wrap md:flex-nowrap gap-8 md:gap-16">
               {footerLinkCategories.map((cat) => (
-                <FooterLinkColumn key={cat.titleKey} titleKey={cat.titleKey} />
+                <FooterLinkColumn key={cat.titleKey} titleKey={cat.titleKey} items={cat.items} />
               ))}
             </div>
           </div>

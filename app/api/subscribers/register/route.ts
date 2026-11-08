@@ -1,5 +1,7 @@
 import { NextResponse } from 'next/server';
 
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
 export async function POST(request: Request) {
   const notiApiBase = process.env.NOTI_API_BASE;
   if (!notiApiBase) {
@@ -12,14 +14,20 @@ export async function POST(request: Request) {
   try {
     const body = await request.json();
 
-    if (!body?.email || typeof body.email !== 'string') {
+    const email = typeof body?.email === 'string' ? body.email.trim().toLowerCase() : '';
+
+    if (!email) {
       return NextResponse.json({ message: 'Email is required' }, { status: 400 });
+    }
+
+    if (!EMAIL_REGEX.test(email)) {
+      return NextResponse.json({ message: 'Invalid email address' }, { status: 400 });
     }
 
     const res = await fetch(`${notiApiBase}/subscribers/register`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ email: body.email.trim().toLowerCase() }),
+      body: JSON.stringify({ email }),
     });
 
     const data = await res.json().catch(() => ({}));

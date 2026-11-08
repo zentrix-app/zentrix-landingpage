@@ -1,25 +1,24 @@
-"use client";
+'use client';
 
-import { useLanguage } from "@/context/LanguageContext";
-import { useInfoModal } from "@/context/ModalContext";
-import { legalLinksItems } from "./data";
+import { useLanguage } from '@/context/LanguageContext';
+import { useInfoModal } from '@/context/ModalContext';
+import type { FooterLinkItem } from './data';
 
-export default function FooterLinkColumn({
-  titleKey,
-}: {
+interface FooterLinkColumnProps {
   titleKey: string;
-}) {
+  items: FooterLinkItem[];
+}
+
+export default function FooterLinkColumn({ titleKey, items }: FooterLinkColumnProps) {
   const { t } = useLanguage();
   const { openInfoModal } = useInfoModal();
   const title = t(titleKey);
-
-  if (!legalLinksItems) return null;
 
   return (
     <div className="min-w-[140px]">
       <h4 className="mb-3 md:mb-4 font-semibold text-sm text-white/90">{title}</h4>
       <ul className="space-y-2 md:space-y-3">
-        {legalLinksItems.map((item) => (
+        {items.map((item) => (
           <li key={item.key}>
             <button
               type="button"

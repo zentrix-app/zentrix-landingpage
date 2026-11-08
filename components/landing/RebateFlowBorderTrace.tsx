@@ -2,7 +2,7 @@
 
 import { useEffect, useId, useRef, useState } from 'react';
 import { cn } from '@/lib/utils';
-
+import { REBATE_FLOW_DRAW_DURATION_S } from '@/constants/animation';
 export interface RebateFlowBorderTraceProps {
   className?: string;
   active: boolean;
@@ -42,7 +42,6 @@ function buildHalfPaths(w: number, h: number, insetPx: number, cardRadiusPx: num
   return { pathDown, pathUp, viewBox: `0 0 ${w} ${h}` as const };
 }
 
-const REBATE_FLOW_DRAW_DURATION_S = 1.65;
 const DRAW_DURATION_S = REBATE_FLOW_DRAW_DURATION_S;
 
 export function RebateFlowBorderTrace({
