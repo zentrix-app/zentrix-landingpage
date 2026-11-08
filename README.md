@@ -42,7 +42,7 @@ The official landing page for **Zentrix** — the transparent, on-chain rebate t
 ### 1. Clone & Install
 
 ```bash
-git clone https://github.com/le-dat/zentrix-landingpage.git
+git clone https://github.com/zentrix-app/zentrix-landingpage.git
 cd zentrix-landingpage
 pnpm install
 ```
