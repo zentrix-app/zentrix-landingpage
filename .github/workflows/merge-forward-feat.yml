@@ -3,6 +3,10 @@ name: Merge-forward feat branches
 on:
   push:
     branches: [master]
+    paths-ignore:
+      - '**.md'
+      - 'docs/**'
+      - '.agents/**'
 
 permissions:
   contents: write
