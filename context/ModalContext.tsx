@@ -4,21 +4,13 @@ import { createContext, useContext, useState, useCallback, useEffect } from 'rea
 import { ComingSoonModal } from '@/components/ui/ComingSoonModal';
 import { InfoModal, type InfoModalContentKey } from '@/components/ui/InfoModal';
 
-const KEY_MAP: Record<string, InfoModalContentKey> = {
-  'about-us': 'modal.infoModal.aboutUs',
+const NORMALIZED_SLUG_MAP: Record<string, InfoModalContentKey> = {
   aboutus: 'modal.infoModal.aboutUs',
   about: 'modal.infoModal.aboutUs',
-  aboutUs: 'modal.infoModal.aboutUs',
-
-  'privacy-policy': 'modal.infoModal.privacyPolicy',
   privacypolicy: 'modal.infoModal.privacyPolicy',
   privacy: 'modal.infoModal.privacyPolicy',
-  privacyPolicy: 'modal.infoModal.privacyPolicy',
-
-  'risk-warning': 'modal.infoModal.riskWarning',
   riskwarning: 'modal.infoModal.riskWarning',
   risk: 'modal.infoModal.riskWarning',
-  riskWarning: 'modal.infoModal.riskWarning',
 };
 
 // Map Modal Content Key to SEO-friendly URL slug
@@ -86,9 +78,11 @@ export function ModalProvider({ children }: { children: React.ReactNode }) {
     const handleUrlChange = () => {
       const urlParams = new URLSearchParams(window.location.search);
       const slug = urlParams.get('ref');
+      const targetKey = slug
+        ? NORMALIZED_SLUG_MAP[slug.toLowerCase().replace(/[-_]/g, '')]
+        : undefined;
 
-      if (slug && KEY_MAP[slug]) {
-        const targetKey = KEY_MAP[slug];
+      if (targetKey) {
         setIsInfoOpen(true);
         setInfoContentKey(targetKey);
       } else {
