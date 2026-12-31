@@ -3,7 +3,7 @@ name: Deploy to Cloudflare Workers
 on:
   push:
     branches:
-      - master
+      - main
       - dev
     paths-ignore:
       - '**.md'
@@ -21,7 +21,7 @@ on:
           - production
 
 concurrency:
-  group: deploy-cloudflare-${{ github.event.inputs.environment || (github.ref_name == 'master' && 'production' || 'staging') }}
+  group: deploy-cloudflare-${{ github.event.inputs.environment || (github.ref_name == 'main' && 'production' || 'staging') }}
   cancel-in-progress: false
 
 jobs:
@@ -55,7 +55,7 @@ jobs:
         run: |
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
             ENV="${{ github.event.inputs.environment }}"
-          elif [ "${{ github.ref_name }}" = "master" ]; then
+          elif [ "${{ github.ref_name }}" = "main" ]; then
             ENV="production"
           else
             ENV="staging"
