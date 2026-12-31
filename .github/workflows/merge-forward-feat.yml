@@ -2,7 +2,7 @@ name: Merge-forward feat branches
 
 on:
   push:
-    branches: [master]
+    branches: [main]
     paths-ignore:
       - '**.md'
       - 'docs/**'
@@ -41,7 +41,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
 
-      - name: Merge master into each feat branch
+      - name: Merge main into each feat branch
         id: merge
         run: |
           FAILED=""
@@ -65,7 +65,7 @@ jobs:
             git checkout -B "$BRANCH" "origin/$BRANCH"
 
             # Attempt merge
-            if ! git merge master --no-edit; then
+            if ! git merge main --no-edit; then
               echo "::warning::Merge conflict in $BRANCH"
               git diff --name-only --diff-filter=U > "conflict-files-${FEAT_NAME}.txt"
               git diff --conflict-style=zdiff3 > "conflict-diff-${FEAT_NAME}.log"
@@ -77,7 +77,7 @@ jobs:
 
             # Check if there's anything new to push
             if git diff --quiet "origin/$BRANCH"; then
-              echo "$BRANCH is already up to date with master."
+              echo "$BRANCH is already up to date with main."
               SUCCEEDED="$SUCCEEDED $FEAT_NAME"
               continue
             fi
@@ -138,13 +138,13 @@ jobs:
             const sha = context.sha.substring(0, 7);
             const failures = `$${{ steps.merge.outputs.failures }}`;
             const body = [
-              `The merge-forward workflow failed to merge \`master\` (${sha}) into the following feat branches:`,
+              `The merge-forward workflow failed to merge \`main\` (${sha}) into the following feat branches:`,
               '',
               failures,
               '',
               'Detailed logs (conflict diffs, lint output, TypeScript errors) are attached as artifacts.',
               '',
-              `Triggered by push to master: ${context.sha}`
+              `Triggered by push to main: ${context.sha}`
             ].join('\n');
 
             await github.rest.issues.create({

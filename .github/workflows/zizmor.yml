@@ -2,7 +2,7 @@ name: GitHub Actions Security Analysis with zizmor
 
 on:
   push:
-    branches: ['master', 'dev']
+    branches: ['main', 'dev']
   pull_request:
     branches: ['**']
 
