@@ -5,13 +5,12 @@ import { Menu, X } from 'lucide-react';
 import { useScrolled } from '@/hooks/useScrolled';
 import { cn } from '@/lib/utils';
 import Image from 'next/image';
-import { useComingSoonModal } from '@/context/ModalContext';
+import { APP_URL } from '@/constants/app';
 import { useLanguage } from '@/context/LanguageContext';
 import LanguageToggle from '@/components/ui/LanguageToggle';
 
 export default function Navbar() {
   const scrolled = useScrolled(100);
-  const { openComingSoon } = useComingSoonModal();
   const { t } = useLanguage();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -79,13 +78,12 @@ export default function Navbar() {
         {/* Desktop Actions */}
         <div className="hidden md:flex items-center gap-2">
           <LanguageToggle />
-          <button
-            type="button"
-            onClick={openComingSoon}
-            className="px-5 py-2 rounded-full bg-emerald-500 text-black font-semibold text-sm hover:bg-emerald-400 hover:cursor-pointer transition-all hover:shadow-[0_0_15px_rgba(16,185,129,0.4)]"
+          <a
+            href={APP_URL}
+            className="px-5 py-2 rounded-full bg-emerald-500 text-black font-semibold text-sm hover:bg-emerald-400 transition-all hover:shadow-[0_0_15px_rgba(16,185,129,0.4)]"
           >
             {t('common.getStarted')}
-          </button>
+          </a>
         </div>
 
         {/* Mobile Menu Button */}
@@ -120,13 +118,12 @@ export default function Navbar() {
               {item.label}
             </a>
           ))}
-          <button
-            type="button"
-            onClick={openComingSoon}
-            className="w-full mt-2 px-4 py-3 rounded-lg bg-emerald-500 text-black font-semibold text-sm hover:bg-emerald-400 hover:cursor-pointer transition-colors"
+          <a
+            href={APP_URL}
+            className="block mt-2 px-4 py-3 rounded-lg bg-emerald-500 text-black text-center font-semibold text-sm hover:bg-emerald-400 transition-colors"
           >
             {t('common.getStarted')}
-          </button>
+          </a>
         </div>
       </div>
     </nav>

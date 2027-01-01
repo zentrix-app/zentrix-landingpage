@@ -1,7 +1,6 @@
 'use client';
 
 import { createContext, useContext, useState, useCallback, useEffect } from 'react';
-import { ComingSoonModal } from '@/components/ui/ComingSoonModal';
 import { InfoModal, type InfoModalContentKey } from '@/components/ui/InfoModal';
 
 const NORMALIZED_SLUG_MAP: Record<string, InfoModalContentKey> = {
@@ -21,8 +20,6 @@ const SLUG_MAP: Record<InfoModalContentKey, string> = {
 };
 
 interface ModalContextValue {
-  openComingSoon: () => void;
-  closeComingSoon: () => void;
   openInfoModal: (contentKey: InfoModalContentKey) => void;
   closeInfoModal: () => void;
   isInfoModalOpen: boolean;
@@ -32,13 +29,9 @@ interface ModalContextValue {
 const ModalContext = createContext<ModalContextValue | null>(null);
 
 export function ModalProvider({ children }: { children: React.ReactNode }) {
-  const [isComingSoonOpen, setIsComingSoonOpen] = useState(false);
   const [isInfoOpen, setIsInfoOpen] = useState(false);
   const [infoContentKey, setInfoContentKey] =
     useState<InfoModalContentKey>('modal.infoModal.aboutUs');
-
-  const openComingSoon = useCallback(() => setIsComingSoonOpen(true), []);
-  const closeComingSoon = useCallback(() => setIsComingSoonOpen(false), []);
 
   const openInfoModal = useCallback((contentKey: InfoModalContentKey) => {
     setIsInfoOpen(true);
@@ -107,8 +100,6 @@ export function ModalProvider({ children }: { children: React.ReactNode }) {
   return (
     <ModalContext.Provider
       value={{
-        openComingSoon,
-        closeComingSoon,
         openInfoModal,
         closeInfoModal,
         isInfoModalOpen: isInfoOpen,
@@ -116,7 +107,6 @@ export function ModalProvider({ children }: { children: React.ReactNode }) {
       }}
     >
       {children}
-      <ComingSoonModal isOpen={isComingSoonOpen} onClose={closeComingSoon} />
       <InfoModal
         isOpen={isInfoOpen}
         onClose={closeInfoModal}
@@ -125,14 +115,6 @@ export function ModalProvider({ children }: { children: React.ReactNode }) {
       />
     </ModalContext.Provider>
   );
-}
-
-export function useComingSoonModal() {
-  const context = useContext(ModalContext);
-  if (!context) {
-    throw new Error('useComingSoonModal must be used within ModalProvider');
-  }
-  return context;
 }
 
 export function useInfoModal() {

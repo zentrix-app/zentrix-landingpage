@@ -11,10 +11,10 @@
     "build-storybook": "storybook build",
     "prepare": "husky",
     "preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
-    "preview:staging": "opennextjs-cloudflare build && opennextjs-cloudflare preview --env staging",
+    "preview:staging": "NEXT_PUBLIC_APP_URL=https://staging-app.zentrix.cash opennextjs-cloudflare build && opennextjs-cloudflare preview --env staging",
     "deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy",
     "deploy:prod": "opennextjs-cloudflare build && opennextjs-cloudflare deploy",
-    "deploy:staging": "opennextjs-cloudflare build && opennextjs-cloudflare deploy --env staging",
+    "deploy:staging": "NEXT_PUBLIC_APP_URL=https://staging-app.zentrix.cash opennextjs-cloudflare build && opennextjs-cloudflare deploy --env staging",
     "upload": "opennextjs-cloudflare build && opennextjs-cloudflare upload",
     "cf-typegen": "wrangler types --env-interface CloudflareEnv cloudflare-env.d.ts"
   },
