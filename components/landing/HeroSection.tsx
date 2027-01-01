@@ -1,12 +1,11 @@
 'use client';
 
 import TrustMetrics from './TrustMetrics/index';
-import { useComingSoonModal } from '@/context/ModalContext';
+import { APP_URL } from '@/constants/app';
 import { useLanguage } from '@/context/LanguageContext';
 import { ShimmerButton } from '../ui/shimmer-button';
 
 export function HeroSection() {
-  const { openComingSoon } = useComingSoonModal();
   const { t } = useLanguage();
 
   return (
@@ -53,11 +52,7 @@ export function HeroSection() {
           className="animate-fade-up mt-6 md:mt-8 flex flex-col items-center gap-3 md:gap-4 md:flex-row"
           style={{ animationDelay: '300ms' }}
         >
-          <ShimmerButton
-            className="shadow-2xl"
-            onClick={openComingSoon}
-            aria-label="Open coming soon modal"
-          >
+          <ShimmerButton className="shadow-2xl" href={APP_URL}>
             <span className="text-center text-sm leading-none font-medium tracking-tight whitespace-pre-wrap text-black lg:text-lg">
               {t('hero.cta')}
             </span>

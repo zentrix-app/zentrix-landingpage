@@ -22,7 +22,7 @@ pnpm run build-storybook
 - **App Router**: `app/page.tsx` is a thin server wrapper that renders `LandingPageClient` from `components/landing/`. All landing components are client components.
 - **Tailwind CSS v4**: CSS-based config via `@import "tailwindcss"` and `@theme` directive in `app/globals.css` — no `tailwind.config.js`. Mobile-first: base styles are mobile, `md:` prefix adds desktop styles.
 - **i18n**: No external i18n library. Translations live in `messages/en.json` and `messages/vi.json`, accessed via `useLanguage().t()` from `context/LanguageContext`. The context manages locale state (persisted to `localStorage`).
-- **API Routes**: Next.js Route Handlers in `app/api/`. `app/api/subscribers/register/route.ts` proxies to `NOTI_API_BASE` env var (the noti-server). Client-side calls go through `lib/api/notiApi.ts`.
+- **App link**: "Get started" buttons link to `APP_URL` in `constants/app.ts`, read from `NEXT_PUBLIC_APP_URL` at build time. The `*:staging` scripts in `package.json` set it; `vars` in `wrangler.jsonc` do not reach it.
 - **TypeScript**: Strict mode, path alias `@/*` → project root. Types in `types/` (e.g. `types/locale.ts`).
 - **ESLint 9**: Flat config in `eslint.config.mjs` with `eslint-config-next/core-web-vitals`.
 - **Storybook 8**: Component library with addon-essentials and addon-interactions.
@@ -40,18 +40,16 @@ Full spec in `docs/spec.md` (LP-01 through LP-11). Key points:
 
 ```
 app/
-  api/subscribers/register/route.ts  # API route proxying to noti-server
   layout.tsx                         # Root layout with CombinedProviderWrapper
   page.tsx                           # Thin wrapper → LandingPageClient
 components/
   landing/         # Landing page sections (HeroSection, Navbar, FAQ, Footer, etc.)
-  ui/              # Shared primitives (shadcn/ui, LanguageToggle, InfoModal, ComingSoonModal, etc.)
+  ui/              # Shared primitives (shadcn/ui, LanguageToggle, InfoModal, etc.)
 context/
   LanguageContext.tsx   # i18n: locale + t()
-  ModalContext.tsx       # Global modal state (ComingSoonModal, InfoModal)
+  ModalContext.tsx       # Global modal state (InfoModal)
 hooks/             # useDevice, useScrolled
 lib/
-  api/notiApi.ts   # registerSubscriber() — calls /api/subscribers/register
   utils.ts         # cn() helper
 messages/
   en.json, vi.json   # i18n translation files
@@ -62,12 +60,8 @@ types/
 
 ## Providers
 
-`CombinedProviderWrapper` wraps `LanguageProvider` (outer) + `ModalProvider` (inner). `ModalContext` manages `isComingSoonOpen` / `isInfoModalOpen` + their open/close setters — import `useModal` from `@/context/ModalContext`.
+`CombinedProviderWrapper` wraps `LanguageProvider` (outer) + `ModalProvider` (inner). `ModalContext` manages `isInfoModalOpen` + its open/close setters — import `useInfoModal` from `@/context/ModalContext`.
 
 ## Development Workflow
 
 Feature branches (`feat/*`) with automated `Merge-forward` workflow — see `.github/workflows/merge-forward-feat.yml`. Every merge to master triggers lint + tsc validation before forward-merging to active `feat/*` branches.
-
-## Related Services
-
-The landing page proxies subscriber registration to a separate `noti-server` (NestJS) via `NOTI_API_BASE`. The noti-server repo is a sibling: `../noti-server/`.
